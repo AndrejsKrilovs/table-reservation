@@ -22,25 +22,25 @@
   left: 0;
   width: 100%;
   padding: 10px;
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba($text, 0.15);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 15%, transparent);
 
   button {
     border: 0;
     border-radius: 6px;
     background: transparent;
-    color: $text;
+    color: var(--text);
     font: inherit;
     cursor: pointer;
 
     &:hover:not(:disabled, .selected) {
-      background: $accent-soft;
+      background: var(--accent-soft);
     }
 
     &:disabled {
-      color: $border-strong;
+      color: var(--border-strong);
       cursor: not-allowed;
     }
   }
@@ -70,7 +70,7 @@
 }
 
 .weekday {
-  color: $muted;
+  color: var(--muted);
   font-size: 0.75rem;
 }
 
@@ -79,11 +79,11 @@
   font-size: 0.85rem;
 
   &.today {
-    box-shadow: inset 0 0 0 1px $accent;
+    box-shadow: inset 0 0 0 1px var(--accent);
   }
 
   &.selected {
-    background: $accent;
+    background: var(--accent);
     color: #fff;
   }
 }

@@ -1,33 +1,26 @@
-// Палитра IntelliJ IDEA (New UI, светлая тема)
-$bg: #f7f8fa;
-$panel: #fff;
-$border: #ebecf0;
-$border-strong: #ced0d6;
-$text: #27282e;
-$muted: #6c707e;
-$placeholder: #a8adbd;
-
-$accent: #3574f0;
-$accent-hover: #315fbd;
-$accent-soft: #edf3ff;
-$accent-ring: #d4e2ff;
-
-$ok: #208a3c;
-$ok-soft: #f2fcf3;
-$ok-border: #5fb865;
-
-$danger: #db3b4b;
-$danger-soft: #fff2f5;
-$danger-border: #f2a5ad;
-
-$taken: $border;
-
-// ночной клуб: тёмный фон шапки
-$night: #14151a;
-
 // ширина и боковые отступы контента главной страницы: панель брони и меню выровнены по одним краям
 $content-width: 1120px;
 $gutter: 16px;
+
+// единые границы для media queries в остальных файлах
+$bp-wide: 900px;
+
+// ширина содержимого формы брони (без её внутренних отступов), с которой поля встают в 3 и 4 колонки
+$booking-3: 800px;
+$booking-4: 1000px;
+
+@mixin from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// ширина самого контейнера (container-type: inline-size), а не окна: блок сам подстраивается под место, где лежит
+@mixin container-from($name, $width) {
+  @container #{$name} (min-width: #{$width}) {
+    @content;
+  }
+}
 
 @mixin narrow {
   @media (max-width: 480px) {
@@ -53,23 +46,23 @@ $gutter: 16px;
 @mixin control {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid $border-strong;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: $panel;
-  color: $text;
+  background: var(--panel);
+  color: var(--text);
   font: inherit;
   transition: border-color 0.12s, box-shadow 0.12s;
 
   &:focus-visible,
   &[aria-expanded='true'] {
     outline: none;
-    border-color: $accent;
-    box-shadow: 0 0 0 3px $accent-ring;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring);
   }
 }
 
-@mixin tint($color, $background, $border) {
-  color: $color;
-  background: $background;
-  border-color: $border;
+@mixin tint($fg, $fill, $edge) {
+  color: $fg;
+  background: $fill;
+  border-color: $edge;
 }
