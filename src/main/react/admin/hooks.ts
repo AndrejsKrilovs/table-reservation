@@ -1,44 +1,32 @@
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { isAxiosError } from 'axios'
-import { useEffect, useState, type SubmitEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { today } from '../components/hooks'
-import type { Reservation, ReservationsByDate } from '../types'
+import type { Reservation } from '../types'
 import { errorsOf, useAction } from '../useAction'
 import { cancelReservation, fetchReservations, login, logout } from '../api'
 
+const RESERVATIONS = ['reservations']
+
 /** Страница админа: вход, период, список броней, отмена и выход. */
 export const useAdmin = () => {
-  const [loggedIn, setLoggedIn] = useState<boolean | null>(null)
   const [start, setStart] = useState(today)
   const [end, setEnd] = useState(today)
-  const [reservations, setReservations] = useState<ReservationsByDate | null>(null)
-  const [version, setVersion] = useState(0) // растёт после входа или отмены: период тот же, но данные нужно загрузить заново
-  const { busy, errors, setErrors, run } = useAction()
-  const reload = () => setVersion((v) => v + 1)
+  const queryClient = useQueryClient()
+  const { busy, errors: actionErrors, run } = useAction()
 
   // Один запрос и для проверки сессии, и для данных: 401 означает, что администратор не вошёл.
-  // Срабатывает при открытии страницы, при любой смене периода (в том числе когда правая дата подтянулась за левой)
-  // и после входа.
-  useEffect(() => {
-    let ignore = false // ответ на устаревший запрос (период уже сменился) отбрасываем
-    fetchReservations(start, end)
-      .then((result) => {
-        if (ignore) return
-        setErrors({})
-        setReservations(result)
-        setLoggedIn(true)
-      })
-      .catch((e) => {
-        if (ignore) return
-        if (isAxiosError(e) && e.response?.status === 401) {
-          setLoggedIn(false)
-        } else {
-          setErrors(errorsOf(e))
-        }
-      })
-    return () => {
-      ignore = true
-    }
-  }, [start, end, version, setErrors])
+  // Перезапрашивается при смене периода (в том числе когда правая дата подтянулась за левой), после входа и отмены.
+  const { data: reservations, error, isPending } = useQuery({
+    queryKey: [...RESERVATIONS, start, end],
+    queryFn: () => fetchReservations(start, end),
+    placeholderData: keepPreviousData, // пока грузится новый период, показываем прежний
+  })
+  const unauthorized = isAxiosError(error) && error.response?.status === 401
+  const loggedIn = unauthorized ? false : isPending ? null : true
+  const errors = error && !unauthorized ? { ...errorsOf(error), ...actionErrors } : actionErrors
+
+  const reload = () => queryClient.invalidateQueries({ queryKey: RESERVATIONS })
 
   // сначала выбирается дата слева; если она оказалась позже даты справа, правую подтягиваем следом
   const changeStart = (value: string) => {
@@ -51,8 +39,7 @@ export const useAdmin = () => {
   const handleLogout = () => {
     run(async () => {
       await logout()
-      setReservations(null)
-      setLoggedIn(false) // сессии больше нет: снова показываем окно входа
+      await queryClient.resetQueries({ queryKey: RESERVATIONS }) // сессии больше нет: запрос получит 401 и покажет окно входа
     })
   }
 
@@ -60,7 +47,7 @@ export const useAdmin = () => {
     if (!window.confirm(`Отменить бронь: стол ${r.tableNumber}, ${r.firstName} ${r.lastName}?`)) return
     run(async () => {
       await cancelReservation(r.phone, r.date)
-      reload()
+      await reload()
     })
   }
 

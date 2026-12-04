@@ -1,6 +1,7 @@
-import { useMenu } from './hooks'
-import type { MenuSectionId } from './types'
+import type {MenuSectionId} from './types'
 import './Menu.scss'
+import { useQuery } from "@tanstack/react-query";
+import { fetchMenu } from "../api";
 
 const titles: Record<MenuSectionId, string> = {
   COCKTAILS: 'Коктейли',
@@ -16,7 +17,7 @@ const volumeOf = (litres: number) => (litres < 1 ? `${Math.round(litres * 1000)}
 
 /** Меню по разделам: название, состав, объём и цена. Колонки раскладывает CSS (Menu.scss). */
 export const Menu = () => {
-  const menu = useMenu()
+  const menu = useQuery({ queryKey: ['menu'], queryFn: fetchMenu }).data ?? {}
 
   return (
     <div className="menu">

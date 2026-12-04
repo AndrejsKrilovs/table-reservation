@@ -1,4 +1,5 @@
-import { useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState, type ChangeEvent, type SubmitEvent } from 'react'
 import { today } from '../components/hooks'
 import { errorsOf, useAction } from '../useAction'
 import { bookTable, cancelReservation, fetchReservedTables } from '../api'
@@ -26,39 +27,24 @@ export const useReservationSteps = () => {
 /** Форма брони: схема зала на выбранную дату, выбранный стол и данные гостя. */
 export const useBookForm = (onDone: (message: string) => void) => {
   const [date, setDate] = useState(today)
-  const [table, setTable] = useState<number | null>(null)
+  const [selected, setTable] = useState<number | null>(null)
   const [form, setForm] = useState({ phone: '', firstName: '', lastName: '' })
-  const [reservedTables, setReservedTables] = useState<number[] | null>(null)
-  const [version, setVersion] = useState(0)
-  const reload = () => setVersion((v) => v + 1)
+  const queryClient = useQueryClient()
 
-  // со столом что-то не так (например, его только что заняли): обновляем схему
-  const { busy, errors, setErrors, run } = useAction((e) => {
-    if (e.tableNumber) reload()
+  const { data: reservedTables, error: loadError } = useQuery({
+    queryKey: ['reservedTables', date],
+    queryFn: () => fetchReservedTables(date),
   })
 
-  useEffect(() => {
-    let ignore = false // ответ на устаревший запрос (дата уже сменилась) отбрасываем
-    fetchReservedTables(date)
-      .then((tables) => {
-        if (ignore) return
-        setReservedTables(tables)
-        setTable((t) => (t !== null && tables.includes(t) ? null : t))
-      })
-      .catch((e) => {
-        if (!ignore) setErrors(errorsOf(e))
-      })
-    return () => {
-      ignore = true
-    }
-  }, [date, version, setErrors])
+  // со столом что-то не так (например, его только что заняли): обновляем схему
+  const { busy, errors: actionErrors, setErrors, run } = useAction((e) => {
+    if (e.tableNumber) void queryClient.invalidateQueries({ queryKey: ['reservedTables'] })
+  })
+  const errors = loadError ? { ...errorsOf(loadError), ...actionErrors } : actionErrors
 
   const isTaken = (t: number) => reservedTables?.includes(t) ?? false
-
-  const changeDate = (value: string) => {
-    setDate(value)
-    setReservedTables(null)
-  }
+  // выбранный стол, который заняли, пока схема обновлялась, считается невыбранным
+  const table = selected !== null && !isTaken(selected) ? selected : null
 
   // поле определяется атрибутом name у input
   const handleChange = (e: ChangeEvent<HTMLInputElement>) =>
@@ -76,7 +62,7 @@ export const useBookForm = (onDone: (message: string) => void) => {
     })
   }
 
-  return { date, table, setTable, form, reservedTables, busy, errors, isTaken, changeDate, handleChange, handleSubmit }
+  return { date, table, setTable, form, reservedTables, busy, errors, isTaken, changeDate: setDate, handleChange, handleSubmit }
 }
 
 /** Форма отмены: телефон и дата брони. */
