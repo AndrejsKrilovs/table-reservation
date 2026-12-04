@@ -8,9 +8,9 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  min-height: 100vh;
-  background: $bg;
-  color: $text;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -26,9 +26,14 @@ main.reservation {
   max-width: $content-width;
   padding-bottom: 24px;
 
+  // форма брони - контейнер: сетка её полей зависит от ширины формы, а не окна
+  form {
+    container: booking / inline-size;
+  }
+
   // панель с кнопками главной страницы: на широких экранах компактная, как на iPad Mini
   > .panel.actions {
-    @media (min-width: 900px) {
+    @include from($bp-wide) {
       max-width: 520px;
       margin: 0 auto;
     }
@@ -47,10 +52,10 @@ form,
   display: grid;
   gap: 22px;
   padding: 28px;
-  background: $panel;
-  border: 1px solid $border;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  box-shadow: 0 1px 2px rgba($text, 0.06);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
 
   @include narrow {
     padding: 20px;
@@ -77,14 +82,14 @@ form,
     grid-template-columns: 1fr;
   }
 
-  // поля формы брони: 3 в ряд на больших планшетах, 4 на больших экранах
+  // поля формы брони: 3 в ряд, когда форма достаточно широкая, и 4 в ряд, когда ещё шире
   &.fields {
     // кнопки по умолчанию на всю ширину под полями
     .actions {
       grid-column: 1 / -1;
     }
 
-    @media (min-width: 900px) {
+    @include container-from(booking, $booking-3) {
       grid-template-columns: repeat(3, 1fr);
 
       // кнопки встают в ту же сетку, что и поля (после «Даты»)
@@ -97,7 +102,7 @@ form,
       }
     }
 
-    @media (min-width: 1200px) {
+    @include container-from(booking, $booking-4) {
       grid-template-columns: repeat(4, 1fr);
 
       // кнопки по центру: во 2-й и 3-й колонках
@@ -113,7 +118,7 @@ form,
 }
 
 .error {
-  color: $danger;
+  color: var(--danger);
   font-size: 0.85rem;
 }
 
@@ -121,7 +126,7 @@ input {
   @include control;
 
   &::placeholder {
-    color: $placeholder;
+    color: var(--placeholder);
   }
 }
 
@@ -130,7 +135,7 @@ input {
   top: 0;
   z-index: 10;
   padding: 14px 24px;
-  background: rgba($night, 0.92);
+  background: color-mix(in srgb, var(--night) 92%, transparent);
   backdrop-filter: blur(6px);
 
   .club-logo {

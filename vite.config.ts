@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'node:url'
-import react from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // Исходники фронтенда лежат в src/main/react, а конфигурация - в корне проекта.
 export default defineConfig({
   root: 'src/main/react',
-  plugins: [react()],
+  // React Compiler сам минимизирует компоненты и хуки: useMemo/useCallback/memo вручную не нужны
+  plugins: [react(), babel({ presets: [reactCompilerPreset()] })],
   server: {
     port: 5173,
     // в разработке запросы к API уходят на Jetty (mvn / запуск Main), поэтому CORS не нужен

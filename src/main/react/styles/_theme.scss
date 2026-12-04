@@ -1,0 +1,29 @@
+:root {
+  // Палитра IntelliJ IDEA (New UI, светлая тема). Значения - CSS-переменные: их можно менять на лету
+  // (тёмная тема, prefers-color-scheme) без пересборки стилей.
+  --bg: #f7f8fa;
+  --panel: #fff;
+  --border: #ebecf0;
+  --border-strong: #ced0d6;
+  --text: #27282e;
+  --muted: #6c707e;
+  --placeholder: #a8adbd;
+
+  --accent: #3574f0;
+  --accent-hover: #315fbd;
+  --accent-soft: #edf3ff;
+  --accent-ring: #d4e2ff;
+
+  --ok: #208a3c;
+  --ok-soft: #f2fcf3;
+  --ok-border: #5fb865;
+
+  --danger: #db3b4b;
+  --danger-soft: #fff2f5;
+  --danger-border: #f2a5ad;
+
+  --taken: var(--border);
+
+  // ночной клуб: тёмный фон шапки
+  --night: #14151a;
+}

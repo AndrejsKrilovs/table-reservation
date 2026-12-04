@@ -11,7 +11,10 @@ interface Props {
 
 /** Выбор даты: выпадающий календарь той же ширины, что и поле (у нативного input[type=date] её не задать). */
 export const DatePicker = ({ value, min, onChange }: Props) => {
-  const { open, root, year, month, daysInMonth, offset, monthTitle, toggle, shift, select } = useDatePicker(value, onChange)
+  const { open, root, year, month, daysInMonth, offset, monthTitle, toggle, shift, select } = useDatePicker(
+    value,
+    onChange,
+  )
 
   return (
     <div className="datepicker" ref={root}>
@@ -23,7 +26,12 @@ export const DatePicker = ({ value, min, onChange }: Props) => {
       {open && (
         <div className="calendar" role="dialog" aria-label="Выбор даты">
           <div className="calendar-head">
-            <button type="button" aria-label="Предыдущий месяц" disabled={iso(year, month, 1) <= min} onClick={() => shift(-1)}>
+            <button
+              type="button"
+              aria-label="Предыдущий месяц"
+              disabled={iso(year, month, 1) <= min}
+              onClick={() => shift(-1)}
+            >
               ‹
             </button>
             <span>{monthTitle}</span>

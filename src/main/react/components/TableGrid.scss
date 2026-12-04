@@ -13,17 +13,19 @@
   gap: 2px;
   justify-items: center;
   padding: 10px 4px 8px;
-  border: 1px solid $border-strong;
+  border: 1px solid var(--border-strong);
   border-radius: 6px;
-  background: $panel;
-  color: $text;
+  background: var(--panel);
+  color: var(--text);
   font: inherit;
   cursor: pointer;
-  transition: border-color 0.12s, background 0.12s;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
 
   &:hover:not(:disabled) {
-    border-color: $accent;
-    background: $accent-soft;
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   &:disabled {
@@ -38,19 +40,19 @@
   .status {
     min-height: 1em;
     font-size: 0.68rem;
-    color: $muted;
+    color: var(--muted);
   }
 
   &.taken {
-    background: $taken;
+    background: var(--taken);
     border-style: dashed;
-    color: $muted;
+    color: var(--muted);
   }
 
   &.selected,
   &.selected:hover {
-    background: $accent;
-    border-color: $accent;
+    background: var(--accent);
+    border-color: var(--accent);
     color: #fff;
 
     .status {
@@ -67,7 +69,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: $muted;
+  color: var(--muted);
   font-size: 0.8rem;
 
   li:not(.count)::before {
@@ -76,15 +78,15 @@
     width: 10px;
     height: 10px;
     margin-right: 6px;
-    border: 1px solid $border-strong;
+    border: 1px solid var(--border-strong);
     border-radius: 3px;
-    background: $panel;
+    background: var(--panel);
     vertical-align: middle;
   }
 
   li.taken::before {
-    border: 1px dashed $muted;
-    background: $taken;
+    border: 1px dashed var(--muted);
+    background: var(--taken);
   }
 
   .count {

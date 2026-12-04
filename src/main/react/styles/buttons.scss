@@ -21,36 +21,38 @@ button.primary,
 button.secondary {
   flex: 1;
   padding: 9px 16px;
-  border: 1px solid $accent;
+  border: 1px solid var(--accent);
   border-radius: 6px;
-  background: $accent;
+  background: var(--accent);
   color: #fff;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
 }
 
 button[type='submit']:hover:not(:disabled),
 button.primary:hover:not(:disabled) {
-  background: $accent-hover;
-  border-color: $accent-hover;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 // вторичная кнопка как в IDEA: белая с серой рамкой
 button.secondary {
-  background: $panel;
-  border-color: $border-strong;
-  color: $text;
+  background: var(--panel);
+  border-color: var(--border-strong);
+  color: var(--text);
 
   &:hover:not(:disabled) {
-    background: $bg;
-    border-color: $muted;
+    background: var(--bg);
+    border-color: var(--muted);
   }
 }
 
 button:focus-visible {
-  outline: 2px solid $accent;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -61,10 +63,10 @@ button:focus-visible {
   border-radius: 8px;
 
   &.ok {
-    @include tint($ok, $ok-soft, $ok-border);
+    @include tint(var(--ok), var(--ok-soft), var(--ok-border));
   }
 
   &.error {
-    @include tint($danger, $danger-soft, $danger-border);
+    @include tint(var(--danger), var(--danger-soft), var(--danger-border));
   }
 }
