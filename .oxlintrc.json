@@ -4,6 +4,8 @@
   "categories": { "correctness": "error" },
   "ignorePatterns": ["target/**", "node_modules/**"],
   "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
     "func-style": ["error", "expression"],
     "prefer-arrow-callback": "error",
     "import/no-default-export": "error"
