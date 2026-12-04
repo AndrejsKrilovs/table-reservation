@@ -2,7 +2,12 @@ import type { Reservation, ReservationsByDate } from '../types'
 import './ReservationTable.scss'
 
 const title = (date: string) =>
-  new Date(`${date}T00:00:00`).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  new Date(`${date}T00:00:00`).toLocaleDateString('ru-RU', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
 /** Брони по дням: для каждой даты свой раскрывающийся блок с таблицей «стол - гость - телефон». */
 interface Props {

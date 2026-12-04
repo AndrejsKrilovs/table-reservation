@@ -28,7 +28,9 @@ button.secondary {
   font: inherit;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
 }
 
 button[type='submit']:hover:not(:disabled),

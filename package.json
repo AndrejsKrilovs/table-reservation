@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "lint": "oxlint",
+    "format": "oxfmt src/main/react vite.config.ts",
+    "format:check": "oxfmt --check src/main/react vite.config.ts",
+    "prebuild": "npm run format",
     "build": "oxlint && tsc --noEmit && vite build"
   },
   "dependencies": {
@@ -24,6 +27,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.94.0",
     "sass": "^1.108.2",
     "typescript": "^7.0.2",

@@ -1,7 +1,7 @@
-import type {MenuSectionId} from './types'
+import type { MenuSectionId } from './types'
 import './Menu.scss'
-import { useQuery } from "@tanstack/react-query";
-import { fetchMenu } from "../api";
+import { useQuery } from '@tanstack/react-query'
+import { fetchMenu } from '../api'
 
 const titles: Record<MenuSectionId, string> = {
   COCKTAILS: 'Коктейли',

@@ -37,7 +37,12 @@ export const useBookForm = (onDone: (message: string) => void) => {
   })
 
   // со столом что-то не так (например, его только что заняли): обновляем схему
-  const { busy, errors: actionErrors, setErrors, run } = useAction((e) => {
+  const {
+    busy,
+    errors: actionErrors,
+    setErrors,
+    run,
+  } = useAction((e) => {
     if (e.tableNumber) void queryClient.invalidateQueries({ queryKey: ['reservedTables'] })
   })
   const errors = loadError ? { ...errorsOf(loadError), ...actionErrors } : actionErrors
@@ -47,8 +52,7 @@ export const useBookForm = (onDone: (message: string) => void) => {
   const table = selected !== null && !isTaken(selected) ? selected : null
 
   // поле определяется атрибутом name у input
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -62,7 +66,19 @@ export const useBookForm = (onDone: (message: string) => void) => {
     })
   }
 
-  return { date, table, setTable, form, reservedTables, busy, errors, isTaken, changeDate: setDate, handleChange, handleSubmit }
+  return {
+    date,
+    table,
+    setTable,
+    form,
+    reservedTables,
+    busy,
+    errors,
+    isTaken,
+    changeDate: setDate,
+    handleChange,
+    handleSubmit,
+  }
 }
 
 /** Форма отмены: телефон и дата брони. */

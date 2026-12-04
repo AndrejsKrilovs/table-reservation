@@ -17,7 +17,11 @@ export const useAdmin = () => {
 
   // Один запрос и для проверки сессии, и для данных: 401 означает, что администратор не вошёл.
   // Перезапрашивается при смене периода (в том числе когда правая дата подтянулась за левой), после входа и отмены.
-  const { data: reservations, error, isPending } = useQuery({
+  const {
+    data: reservations,
+    error,
+    isPending,
+  } = useQuery({
     queryKey: [...RESERVATIONS, start, end],
     queryFn: () => fetchReservations(start, end),
     placeholderData: keepPreviousData, // пока грузится новый период, показываем прежний

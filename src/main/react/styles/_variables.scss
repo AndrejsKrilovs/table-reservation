@@ -51,7 +51,9 @@ $booking-4: 1000px;
   background: var(--panel);
   color: var(--text);
   font: inherit;
-  transition: border-color 0.12s, box-shadow 0.12s;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
 
   &:focus-visible,
   &[aria-expanded='true'] {

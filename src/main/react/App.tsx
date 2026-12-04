@@ -1,8 +1,8 @@
-import { ErrorBoundary } from "./components/ErrorBoundary"
-import { Admin } from "./admin/Admin"
-import { Reservation } from "./reservation/Reservation"
-import { Menu } from "./menu/Menu"
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router"
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { Admin } from './admin/Admin'
+import { Reservation } from './reservation/Reservation'
+import { Menu } from './menu/Menu'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router'
 
 const Header = () => {
   return (
