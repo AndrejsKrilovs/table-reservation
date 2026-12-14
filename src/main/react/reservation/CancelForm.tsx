@@ -2,15 +2,16 @@ import { useCancelForm } from './hooks'
 import { DatePicker } from '../components/DatePicker'
 import { today } from '../components/hooks'
 import { Alerts, Errors, Field } from '../components/Field'
+import { CodeField } from './CodeField'
 
 interface Props {
   onDone: (message: string) => void
   onBack: () => void
 }
 
-/** Шаг «Отменить бронирование»: телефон и дата. */
+/** Шаг «Отменить бронирование»: телефон, код из SMS и дата. */
 export const CancelForm = ({ onDone, onBack }: Props) => {
-  const { phone, setPhone, date, setDate, busy, errors, handleSubmit } = useCancelForm(onDone)
+  const { phone, setPhone, code, setCode, date, setDate, sms, busy, errors, handleSubmit } = useCancelForm(onDone)
 
   return (
     <>
@@ -27,6 +28,15 @@ export const CancelForm = ({ onDone, onBack }: Props) => {
               autoComplete="tel"
             />
           </Field>
+          <CodeField
+            phone={phone}
+            value={code}
+            errors={errors.code}
+            sending={sms.sending}
+            sentTo={sms.sentTo}
+            onChange={(e) => setCode(e.target.value)}
+            onSend={sms.send}
+          />
           <div className="field">
             <span>Дата брони</span>
             <DatePicker value={date} min={today()} onChange={setDate} />

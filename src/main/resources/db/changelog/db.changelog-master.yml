@@ -154,3 +154,43 @@ databaseChangeLog:
               alter table menu_items
               add constraint ck_menu_item_price
               check (price >= 0)
+
+  - changeSet:
+      id: 4-phone-verification
+      author: Andrejs Krilovs
+      changes:
+        # Коды подтверждения телефона: одна строка на телефон, хранится только хэш кода
+        - createTable:
+            tableName: phone_verification
+            columns:
+              - column:
+                  name: phone
+                  type: varchar(8)
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_phone_verification
+
+              - column:
+                  name: code_hash
+                  type: varchar(64)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: sent_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: expires_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: attempts
+                  type: smallint
+                  defaultValueNumeric: "0"
+                  constraints:
+                    nullable: false

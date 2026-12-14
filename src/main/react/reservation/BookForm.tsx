@@ -3,6 +3,7 @@ import { DatePicker } from '../components/DatePicker'
 import { today } from '../components/hooks'
 import { Alerts, Errors, Field } from '../components/Field'
 import { TableGrid } from '../components/TableGrid'
+import { CodeField } from './CodeField'
 
 const TABLES = Array.from({ length: 10 }, (_, i) => i + 1)
 
@@ -13,8 +14,20 @@ interface Props {
 
 /** Шаг «Забронировать»: схема зала и форма с данными гостя. */
 export const BookForm = ({ onDone, onBack }: Props) => {
-  const { date, table, setTable, form, reservedTables, busy, errors, isTaken, changeDate, handleChange, handleSubmit } =
-    useBookForm(onDone)
+  const {
+    date,
+    table,
+    setTable,
+    form,
+    reservedTables,
+    sms,
+    busy,
+    errors,
+    isTaken,
+    changeDate,
+    handleChange,
+    handleSubmit,
+  } = useBookForm(onDone)
 
   return (
     <>
@@ -65,6 +78,15 @@ export const BookForm = ({ onDone, onBack }: Props) => {
               autoComplete="tel"
             />
           </Field>
+          <CodeField
+            phone={form.phone}
+            value={form.code}
+            errors={errors.code}
+            sending={sms.sending}
+            sentTo={sms.sentTo}
+            onChange={handleChange}
+            onSend={sms.send}
+          />
           <div className="field">
             <span>Дата</span>
             <DatePicker value={date} min={today()} onChange={changeDate} />

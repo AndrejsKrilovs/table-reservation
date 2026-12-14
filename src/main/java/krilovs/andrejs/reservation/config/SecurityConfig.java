@@ -84,8 +84,8 @@ public class SecurityConfig {
                 delegate(resolver, request, response, e, HttpStatus.UNAUTHORIZED);
 
         return http
-                // сессионный вход: cookie JSESSIONID; админский раздел только читает (GET),
-                // а публичные POST и DELETE и так открыты, поэтому CSRF-токен не нужен
+                // сессионный вход: cookie JSESSIONID. CSRF-токен не используется: cookie с SameSite=Lax (см. Main)
+                // не отправляется браузером с чужих сайтов при POST и DELETE
                 .csrf(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .requestCache(RequestCacheConfigurer::disable)

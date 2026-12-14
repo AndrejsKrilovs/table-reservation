@@ -20,7 +20,8 @@ import java.util.Objects;
 /**
  * GET /api/v1/reservations?date=2026-11-20 - брони на выбранную дату
  * POST /api/v1/reservations - создать бронь (новый клиент регистрируется автоматически)
- * DELETE /api/v1/reservations/{phone}/{date} - отменить брони клиента на дату, например /20000000/2026-11-20
+ * DELETE /api/v1/reservations/{phone}/{date}?code=123456 - отменить брони клиента на дату, например /20000000/2026-11-20
+ * Для брони и отмены нужен код из SMS: сначала POST /api/v1/verifications.
  * Ошибки превращает в JSON {@link krilovs.andrejs.reservation.config.ApiExceptionHandler}.
  */
 @RestController
@@ -32,8 +33,7 @@ public class ReservationController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ReservationResponse book(@Valid @RequestBody ReservationRequest request) {
-        return reservations.book(request.tableNumber(), request.date(),
-                request.phone(), request.firstName(), request.lastName());
+        return reservations.book(request.tableNumber(), request.date(), request.phone(), request.code(), request.firstName(), request.lastName());
     }
 
     @GetMapping
@@ -45,6 +45,6 @@ public class ReservationController {
     @DeleteMapping("/{phone}/{date}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void cancelByPhone(@Valid ReservationCancelRequest request) {
-        reservations.cancelByPhone(request.phone(), request.date());
+        reservations.cancelByPhone(request.phone(), request.code(), request.date());
     }
 }
