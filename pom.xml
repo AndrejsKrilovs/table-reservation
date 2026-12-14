@@ -13,7 +13,7 @@
         <jetty.version>12.1.14</jetty.version>
         <spring.version>7.1.0</spring.version>
         <lombok.version>1.18.48</lombok.version>
-        <hibernate.version>7.4.16.Final</hibernate.version>
+        <hibernate.version>7.4.18.Final</hibernate.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <spring.security.version>7.2.0</spring.security.version>

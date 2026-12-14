@@ -6,6 +6,9 @@ import jakarta.persistence.PersistenceContext;
 import krilovs.andrejs.reservation.model.Customer;
 import krilovs.andrejs.reservation.model.TableReservation;
 import krilovs.andrejs.reservation.model.TableReservationId;
+import krilovs.andrejs.reservation.verification.InvalidCodeException;
+import krilovs.andrejs.reservation.verification.VerificationService;
+import lombok.RequiredArgsConstructor;
 import org.hibernate.KeyType;
 import org.hibernate.Session;
 import org.hibernate.jpa.HibernateHints;
@@ -18,12 +21,19 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
+@RequiredArgsConstructor
 public class ReservationService {
     @PersistenceContext
     private EntityManager em;
 
-    @Transactional
-    public ReservationResponse book(Short tableNumber, LocalDate date, String phone, String firstName, String lastName) {
+    private final VerificationService verification;
+
+    // noRollbackFor: счётчик неверных попыток ввода кода должен сохраниться
+    @Transactional(noRollbackFor = InvalidCodeException.class)
+    public ReservationResponse book(Short tableNumber, LocalDate date, String phone, String code,
+                                    String firstName, String lastName) {
+        verification.verify(phone, code);
+
         var customer = em.unwrap(Session.class)
                 .find(Customer.class, phone, KeyType.NATURAL);
 
@@ -49,8 +59,15 @@ public class ReservationService {
         );
     }
 
+    @Transactional(noRollbackFor = InvalidCodeException.class)
+    public void cancelByPhone(String phone, String code, LocalDate date) {
+        verification.verify(phone, code);
+        cancel(phone, date);
+    }
+
+    /** Отмена без кода: для администратора (его права проверяет Spring Security). */
     @Transactional
-    public void cancelByPhone(String phone, LocalDate date) {
+    public void cancel(String phone, LocalDate date) {
         var statement = """
             delete from TableReservation r
             where r.id.reservationDate = :date

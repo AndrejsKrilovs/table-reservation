@@ -3,6 +3,8 @@ package krilovs.andrejs.reservation.admin;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import krilovs.andrejs.reservation.reservation.ReservationResponse;
+import krilovs.andrejs.reservation.reservation.ReservationService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,9 +15,16 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class AdminService {
     @PersistenceContext
     private EntityManager em;
+
+    private final ReservationService reservations;
+
+    public void cancel(String phone, LocalDate date) {
+        reservations.cancel(phone, date);
+    }
 
     @Transactional(readOnly = true)
     public TreeMap<LocalDate, List<ReservationResponse>> showReservations(LocalDate start, LocalDate end) {

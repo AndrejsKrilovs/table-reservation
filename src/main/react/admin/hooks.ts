@@ -4,7 +4,7 @@ import { useState, type SubmitEvent } from 'react'
 import { today } from '../components/hooks'
 import type { Reservation } from '../types'
 import { errorsOf, useAction } from '../useAction'
-import { cancelReservation, fetchReservations, login, logout } from '../api'
+import { cancelByAdmin, fetchReservations, login, logout } from '../api'
 
 const RESERVATIONS = ['reservations']
 
@@ -50,7 +50,7 @@ export const useAdmin = () => {
   const handleCancel = (r: Reservation) => {
     if (!window.confirm(`Отменить бронь: стол ${r.tableNumber}, ${r.firstName} ${r.lastName}?`)) return
     run(async () => {
-      await cancelReservation(r.phone, r.date)
+      await cancelByAdmin(r.phone, r.date)
       await reload()
     })
   }

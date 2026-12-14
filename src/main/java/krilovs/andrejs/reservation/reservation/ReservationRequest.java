@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
@@ -17,7 +18,9 @@ public record ReservationRequest(
         @NotNull(message = "Выберите дату")
         @FutureOrPresent(message = "Дата не может быть в прошлом") LocalDate date,
         @NotBlank(message = "Укажите телефон")
-        @Size(min = 8, max = 8, message = "Телефон должен состоять из 8 символов") String phone,
+        @Pattern(regexp = "\\d{8}", message = "Телефон должен состоять из 8 цифр") String phone,
+        @NotBlank(message = "Введите код из SMS")
+        @Pattern(regexp = "\\d{6}", message = "Код состоит из 6 цифр") String code,
         @NotBlank(message = "Укажите имя")
         @Size(max = 20, message = "Имя не длиннее 20 символов") String firstName,
         @NotBlank(message = "Укажите фамилию")

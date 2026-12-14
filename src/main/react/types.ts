@@ -7,6 +7,11 @@ export interface Reservation {
   lastName: string
 }
 
+/** Тело POST /api/v1/reservations: бронь и код подтверждения из SMS. */
+export interface BookRequest extends Reservation {
+  code: string
+}
+
 /** Ответ 400 при проверке данных: {"поле": ["сообщение", ...]}. */
 export type FieldErrors = Record<string, string[]>
 

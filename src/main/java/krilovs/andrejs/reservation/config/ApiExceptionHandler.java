@@ -2,6 +2,9 @@ package krilovs.andrejs.reservation.config;
 
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
+import krilovs.andrejs.reservation.sms.SmsSendException;
+import krilovs.andrejs.reservation.verification.InvalidCodeException;
+import krilovs.andrejs.reservation.verification.TooManyRequestsException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
@@ -106,6 +109,22 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ResponseEntity<Object> entityNotFound(EntityNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(error(Objects.requireNonNullElse(e.getMessage(), "Запись не найдена")));
+    }
+
+    @ExceptionHandler(InvalidCodeException.class)
+    ResponseEntity<Object> invalidCode(InvalidCodeException e) {
+        return ResponseEntity.badRequest().body(Map.of("code", e.getMessage()));
+    }
+
+    @ExceptionHandler(TooManyRequestsException.class)
+    ResponseEntity<Object> tooManyRequests(TooManyRequestsException e) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("phone", e.getMessage()));
+    }
+
+    @ExceptionHandler(SmsSendException.class)
+    ResponseEntity<Object> smsFailed(SmsSendException e) {
+        log.error("Не удалось отправить SMS", e);
+        return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(error("Не удалось отправить SMS. Попробуйте позже"));
     }
 
     @ExceptionHandler(Exception.class)
